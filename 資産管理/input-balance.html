@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資産入力</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>資金管理</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="input-balance.html">資産入力</a></li>
+                <li><a href="input-payment.html">支払い入力</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>基準残高を入力</h2>
+
+            <form id="balance-form">
+                <div class="form-group">
+                    <label for="balance">基準残高</label>
+                    <input type="number" id="balance" placeholder="例：50000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="base-date">基準日</label>
+                    <input type="date" id="base-date" required>
+                </div>
+
+                <button type="submit" class="submit-btn">登録する</button>
+            </form>
+
+            <p id="message" class="hidden">保存しました！</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 資金管理アプリ</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("balance-form");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const balance = document.getElementById("balance").value;
+            const date = document.getElementById("base-date").value;
+
+            if (!balance || Number(balance) < 0) {
+                message.textContent = "正しい残高を入力してください";
+                message.classList.remove("hidden");
+                return;
+            }
+
+            if (!date) {
+                message.textContent = "基準日を入力してください";
+                message.classList.remove("hidden");
+                return;
+            }
+
+            const balanceData = {
+                balance: Number(balance),
+                date: date
+            };
+
+            localStorage.setItem("balanceData", JSON.stringify(balanceData));
+
+            message.textContent = "保存しました！";
+            message.classList.remove("hidden");
+
+            setTimeout(() => {
+                message.classList.add("hidden");
+            }, 2000);
+
+            form.reset();
+        });
+    </script>
+</body>
+</html>

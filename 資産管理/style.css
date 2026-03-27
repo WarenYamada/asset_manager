@@ -1,0 +1,176 @@
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color:antiquewhite;
+}
+
+header {
+    background-color: #45b935;
+    color: white;
+    padding: 20px;
+}
+header h1{
+    font-size: 50px
+
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    padding: 10px;
+    margin: 0;
+    font-size: 25px;
+    justify-content: space-around;
+    background-color: rgb(139, 216, 152);
+}
+nav ul li{
+    color: #2c3e50;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    width: 85%;
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #219150;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+#message {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #27ae60;
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.balance-box {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.label {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.amount {
+    font-size: 48px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.history-box h2 {
+    margin-bottom: 20px;
+}
+
+#balance-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-item,
+.payment-item {
+    background-color: #f8f8f8;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-date {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.history-main {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 18px;
+}
+
+.history-name {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.history-amount {
+    color: #e74c3c;
+}
+
+.history-arrow {
+    color: #888;
+}
+
+.history-balance {
+    color: #27ae60;
+    font-weight: bold;
+}

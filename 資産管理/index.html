@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ホーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>資金管理</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="input-balance.html">資産入力</a></li>
+                <li><a href="input-payment.html">支払い入力</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="balance-box">
+                <p class="label">最新の残高</p>
+                <p id="balance-display" class="amount">0円</p>
+                <p id="date-display"></p>
+            </div>
+
+            <div class="history-box">
+                <h2>決済時点での残高</h2>
+                <ul id="balance-history-list"></ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 資金管理アプリ</p>
+    </footer>
+
+    <script>
+        const balanceData = JSON.parse(localStorage.getItem("balanceData"));
+        const payments = JSON.parse(localStorage.getItem("payments")) || [];
+
+        const balanceDisplay = document.getElementById("balance-display");
+        const dateDisplay = document.getElementById("date-display");
+        const historyList = document.getElementById("balance-history-list");
+
+        function createBalanceHistory(initialBalance, payments) {
+    if (!initialBalance) return [];
+
+    const startBalance = Number(initialBalance.balance);
+    const startDate = initialBalance.date;
+
+    const validPayments = payments
+        .filter(payment => {
+            return payment.date && payment.amount && payment.date >= startDate;
+        })
+        .map(payment => ({
+            cardName: payment.cardName || "カード支払い",
+            amount: Number(payment.amount),
+            date: payment.date
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+    let history = [];
+    let currentBalance = startBalance;
+
+    history.push({
+        date: startDate,
+        type: "initial",
+        cardName: "基準残高",
+        amount: 0,
+        balance: currentBalance
+    });
+
+    for (const payment of validPayments) {
+        currentBalance = currentBalance - payment.amount;
+
+        history.push({
+            date: payment.date,
+            type: "payment",
+            cardName: payment.cardName,
+            amount: payment.amount,
+            balance: currentBalance
+        });
+    }
+
+    return history;
+}
+        
+
+        const history = createBalanceHistory(balanceData, payments);
+
+        if (history.length > 0) {
+            const latest = history[history.length - 1];
+            balanceDisplay.textContent = Number(latest.balance).toLocaleString() + "円";
+            dateDisplay.textContent = "最終反映日：" + latest.date;
+        } else {
+            balanceDisplay.textContent = "まだ登録されていません";
+            dateDisplay.textContent = "";
+        }
+
+        historyList.innerHTML = "";
+
+        if (history.length === 0) {
+            historyList.innerHTML = "<li>まだデータがありません</li>";
+        } else {
+            [...history].reverse().forEach(item => {
+                const li = document.createElement("li");
+                li.classList.add("history-item");
+
+                if (item.type === "initial") {
+                    li.innerHTML = `
+                        <div class="history-date">${item.date}</div>
+                        <div class="history-main">
+                            <span class="history-name">${item.cardName}</span>
+                            <span class="history-balance">${Number(item.balance).toLocaleString()}円</span>
+                        </div>
+                    `;
+                } else {
+                    li.innerHTML = `
+                        <div class="history-date">${item.date}</div>
+                        <div class="history-main">
+                            <span class="history-name">${item.cardName}</span>
+                            <span class="history-amount">-${Number(item.amount).toLocaleString()}円</span>
+                            <span class="history-arrow">→</span>
+                            <span class="history-balance">${Number(item.balance).toLocaleString()}円</span>
+                        </div>
+                    `;
+                }
+
+                historyList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

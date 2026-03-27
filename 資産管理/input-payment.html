@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支払い入力</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>資金管理</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="input-balance.html">資産入力</a></li>
+                <li><a href="input-payment.html">支払い入力</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>カード決済を入力</h2>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="card-name">カード名</label>
+                    <input type="text" id="card-name" placeholder="例：楽天カード" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-amount">決済金額</label>
+                    <input type="number" id="payment-amount" placeholder="例：5000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-date">決済日</label>
+                    <input type="date" id="payment-date" required>
+                </div>
+
+                <button type="submit" class="submit-btn">登録する</button>
+            </form>
+
+            <p id="message" class="hidden">保存しました！</p>
+
+            <h3>登録済み決済</h3>
+            <ul id="payment-list"></ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 資金管理アプリ</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("payment-form");
+        const paymentList = document.getElementById("payment-list");
+        const message = document.getElementById("message");
+
+        let payments = JSON.parse(localStorage.getItem("payments")) || [];
+
+        function savePayments() {
+            localStorage.setItem("payments", JSON.stringify(payments));
+        }
+
+        function showMessage(text) {
+            message.textContent = text;
+            message.classList.remove("hidden");
+
+            setTimeout(() => {
+                message.classList.add("hidden");
+            }, 2000);
+        }
+
+        function renderPayments() {
+            paymentList.innerHTML = "";
+
+            payments.sort((a, b) => a.date.localeCompare(b.date));
+
+            if (payments.length === 0) {
+                paymentList.innerHTML = "<li>まだ決済が登録されていません</li>";
+                return;
+            }
+
+            payments.forEach((payment, index) => {
+                const li = document.createElement("li");
+                li.classList.add("payment-item");
+
+                li.innerHTML = `
+                    <span>${payment.date}　${payment.cardName}　${Number(payment.amount).toLocaleString()}円</span>
+                    <button type="button" class="delete-btn" onclick="deletePayment(${index})">削除</button>
+                `;
+
+                paymentList.appendChild(li);
+            });
+        }
+
+        function deletePayment(index) {
+            payments.splice(index, 1);
+            savePayments();
+            renderPayments();
+        }
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const cardName = document.getElementById("card-name").value.trim();
+            const amount = document.getElementById("payment-amount").value;
+            const date = document.getElementById("payment-date").value;
+
+            if (!cardName) {
+                showMessage("カード名を入力してください");
+                return;
+            }
+
+            if (!amount || Number(amount) <= 0) {
+                showMessage("正しい金額を入力してください");
+                return;
+            }
+
+            if (!date) {
+                showMessage("決済日を入力してください");
+                return;
+            }
+
+            const paymentData = {
+                cardName: cardName,
+                amount: Number(amount),
+                date: date
+            };
+
+            payments.push(paymentData);
+            savePayments();
+            renderPayments();
+            showMessage("保存しました！");
+            form.reset();
+        });
+
+        renderPayments();
+    </script>
+</body>
+</html>
